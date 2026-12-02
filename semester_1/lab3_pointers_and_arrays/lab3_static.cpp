@@ -4,27 +4,27 @@
 
 int vvod(double arr[]) {
     int ke;
-    std::cout << "vvedite kolichestvo elementov do 100\n";
+    std::cout << "vvedite kolichestvo elementov do 100" << std::endl;
     std::cin >> ke;
     if (ke <= 0 || ke > 100) {
-        std::cout << "ot 1 do 100\n";
+        std::cout << "ot 1 do 100" << std::endl;
         return -1;
     }
 
-    std::cout << "vvesti elementi? ili random y/n\n";
+    std::cout << "vvesti elementi? ili random y/n" << std::endl;
     std::string a;
     std::cin >> a;
 
     if (a == "y") {
-        std::cout << "vvedite elementi\n";
+        std::cout << "vvedite elementi" << std::endl;
         for (int i = 0; i < ke; ++i) {
             std::cin >> arr[i];
         }
     } else if (a == "n") {
         double lg = 0, rg = 0;
-        std::cout << "vvedite razbros elemetov\not\n";
+        std::cout << "vvedite razbros elemetov" << std::endl << "ot" << std::endl;
         std::cin >> lg;
-        std::cout << "do\n";
+        std::cout << "do" << std::endl;
         std::cin >> rg;
 
         std::mt19937 genmas(452);
@@ -33,29 +33,24 @@ int vvod(double arr[]) {
             arr[i] = distmas(genmas);
         }
     } else {
-        std::cout << "OSHIBKA\n";
+        std::cout << "OSHIBKA" << std::endl;
         return -1;
     }
 
-    std::cout << "Massiv:\n";
+    std::cout << "Massiv:" << std::endl;
     for (int i = 0; i < ke; ++i) {
         std::cout << arr[i] << " ";
     }
-    std::cout << "\n";
+    std::cout << std::endl;
     return ke;
 }
 
 void sdvig(double arr[], int from, int to) {
-    if (from == to) return;
+    if (from <= to) return;
+
     double a = arr[from];
-    if (from > to) {
-        for (int i = from; i > to; --i) {
-            arr[i] = arr[i - 1];
-        }
-    } else {
-        for (int i = from; i < to; ++i) {
-            arr[i] = arr[i + 1];
-        }
+    for (int i = from; i > to; --i) {
+        arr[i] = arr[i - 1];
     }
     arr[to] = a;
 }
@@ -63,26 +58,26 @@ void sdvig(double arr[], int from, int to) {
 void grob(double arr[], int ke) {
     if (ke <= 0) return;
 
-    int chetPos = 0;
+    int kuda = 0;
 
-    for (int i = 0; i < ke && chetPos < ke; ++i) {
+    for (int i = 0; i < ke && kuda < ke; ++i) {
         int cel = static_cast<int>(arr[i]);
         if (cel >= 0 && cel <= 10) {
-            sdvig(arr, i, chetPos);
-            chetPos += 2;
+            sdvig(arr, i, kuda);
+            kuda += 2;
         }
     }
 
-    if (chetPos == 0) {
-        std::cout << "Net takich\n";
+    if (kuda == 0) {
+        std::cout << "Net takich" << std::endl;
         return;
     }
 
-    std::cout << "Preobrazovannyi massiv:\n";
+    std::cout << "Preobrazovannyi massiv:" << std::endl;
     for (int i = 0; i < ke; ++i) {
         std::cout << arr[i] << " ";
     }
-    std::cout << "\n";
+    std::cout << std::endl;
 }
 
 int main() {
