@@ -2,7 +2,7 @@
 #include <random>
 #include <string>
 
-int vvod(double arr[]) {
+int vvod(double arr[]) {    
     int ke;
     std::cout << "vvedite kolichestvo elementov do 100" << std::endl;
     std::cin >> ke;
@@ -58,17 +58,17 @@ void sdvig(double arr[], int from, int to) {
 void grob(double arr[], int ke) {
     if (ke <= 0) return;
 
-    int kuda = 0;
+    int to = 0;
 
-    for (int i = 0; i < ke && kuda < ke; ++i) {
+    for (int i = 0; i < ke && to < ke; ++i) {
         int cel = static_cast<int>(arr[i]);
         if (cel >= 0 && cel <= 10) {
-            sdvig(arr, i, kuda);
-            kuda += 2;
+            sdvig(arr, i, to);
+            to += 2;
         }
     }
 
-    if (kuda == 0) {
+    if (to == 0) {
         std::cout << "Net takich" << std::endl;
         return;
     }
