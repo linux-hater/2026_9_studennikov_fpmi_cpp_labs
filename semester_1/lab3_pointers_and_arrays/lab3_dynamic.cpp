@@ -59,16 +59,16 @@ void sdvig(int arr[], int from, int to) {
 void grob(int arr[], int ke) {
     if (ke <= 0) return;
 
-    int kuda = 0;
+    int to = 0;
 
     for (int i = 0; i < ke; ++i) {
         if (arr[i] < 0) {
-            sdvig(arr, i, kuda);
-            kuda++;
+            sdvig(arr, i, to);
+            to++;
         }
     }
 
-    if (kuda == 0) {
+    if (to == 0) {
         std::cout << "Net -" << std::endl;
         return;
     }
